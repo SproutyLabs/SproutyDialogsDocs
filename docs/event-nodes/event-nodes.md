@@ -145,11 +145,45 @@ If the node has an output connection, the dialogue system will **return to the c
 
 Otherwise, if you don't connect any node to the output slot, the dialogue system will not return to the current dialogue tree after finishing the jumped dialogue tree.
 
+## Randomizer Node
+
+---
+
+This node selects one of its connected options and continues the dialogue through that option. You can add options like in the [Options Node](#options-node), and **connect each output to the node that should follow when that option is selected**.
+
+![Randomizer Node](img/event-nodes/randomizer-node.png)
+
+By default, the node makes a **weighted random selection using each option's probability**. **Probabilities are distributed automatically across options. Enable an option's lock to set its probability manually**. When probabilities change, unlocked options are adjusted to keep the total at 100%.
+
+This node have two settings:
+
+- **Repetitions**: The repetitions setting determine **how many times the same option may be selected consecutively** (in subsequent plays):
+
+  > - **-1** (default): options may **repeat consecutively without limit**.
+  > - **0**: an option **cannot be selected twice in a row**.
+  > - **1 or greater**: an option may **repeat consecutively up to the specified number of repetitions**.
+
+  :::important
+
+  **This only limits consecutive repeats**: It does not prevent an option from being selected again after another option is chosen. The probabilities still apply when choosing among the options allowed by this limit.
+
+  :::
+
+- **Round-robin**: When round-robin is enabled, options are **selected deterministically in order**, starting with the first option and returning to it after the last. **Probabilities are ignored, and this mode takes precedence over the repetitions setting**.
+
+:::important
+
+The randomizer **must retain its selection history**, so **replay the dialogue with the same [DialogPlayer](../class-reference/nodes/dialog-player.md) to use this behavior**.
+
+_It cannot be tested in the editor preview, which restarts the player each time._
+
+:::
+
 ## Comment Node
 
 ---
 
-The node is useful to add comments in the graph. Do nothing, it is only for reference.
+This node is useful to add comments in the graph. Do nothing, it is only for reference.
 
 ![Comment Node](img/event-nodes/comment-node.png)
 
