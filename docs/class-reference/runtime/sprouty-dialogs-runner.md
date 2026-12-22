@@ -45,6 +45,10 @@ This class is used internally by [DialogPlayer](../nodes/dialog-player.md) and [
 | [String](https://docs.godotengine.org/en/stable/classes/class_string.html) | [get_start_id](#get-start-id-method)()                                                                                    |
 | [SproutyDialogsCharacterData](../resources/character-data)                 | [get_character_data](#get-character-data-method)(key_name: [String](https://docs.godotengine.org/en/stable/classes/class_string.html)) |
 | [Node](https://docs.godotengine.org/en/stable/classes/class_node.html)     | [get_current_dialog_box](#get-current-dialog-box-method)()                                                                |
+| [int](https://docs.godotengine.org/en/stable/classes/class_int.html)      | [get_randomizer_last_index](#get-randomizer-last-index-method)(start_id: [String](https://docs.godotengine.org/en/stable/classes/class_string.html), node_name: [String](https://docs.godotengine.org/en/stable/classes/class_string.html)) |
+| [int](https://docs.godotengine.org/en/stable/classes/class_int.html)      | [get_randomizer_repetition_count](#get-randomizer-repetition-count-method)(start_id: [String](https://docs.godotengine.org/en/stable/classes/class_string.html), node_name: [String](https://docs.godotengine.org/en/stable/classes/class_string.html)) |
+| void                                                                       | [set_randomizer_last_index](#set-randomizer-last-index-method)(start_id: [String](https://docs.godotengine.org/en/stable/classes/class_string.html), node_name: [String](https://docs.godotengine.org/en/stable/classes/class_string.html), index: [int](https://docs.godotengine.org/en/stable/classes/class_int.html)) |
+| void                                                                       | [set_randomizer_repetition_count](#set-randomizer-repetition-count-method)(start_id: [String](https://docs.godotengine.org/en/stable/classes/class_string.html), node_name: [String](https://docs.godotengine.org/en/stable/classes/class_string.html), count: [int](https://docs.godotengine.org/en/stable/classes/class_int.html)) |
 
 ## Signals
 
@@ -218,4 +222,28 @@ This class is used internally by [DialogPlayer](../nodes/dialog-player.md) and [
   <span class="reference-type">func </span><code>get_current_dialog_box</code><span class="parameters">()</span><span class="return-type"> -> <a target="_blank" href="https://docs.godotengine.org/en/stable/classes/class_node.html">Node</a></span>
 </h3>
 <p>Returns the dialog box provided by the presentation layer through <a href="#dialog-box-getter-var">dialog_box_getter</a>, if any. This is used by wait nodes to keep working with the event interpreter.</p>
+<hr/>
+
+<h3 id="get-randomizer-last-index-method">
+  <span class="reference-type">func </span><code>get_randomizer_last_index</code><span class="parameters">(start_id: <a target="_blank" href="https://docs.godotengine.org/en/stable/classes/class_string.html">String</a>, node_name: <a target="_blank" href="https://docs.godotengine.org/en/stable/classes/class_string.html">String</a>)</span><span class="return-type"> -> <a target="_blank" href="https://docs.godotengine.org/en/stable/classes/class_int.html">int</a></span>
+</h3>
+<p>Returns the last selected indices tracked by randomizer nodes.</p>
+<hr/>
+
+<h3 id="get-randomizer-repetition-count-method">
+  <span class="reference-type">func </span><code>get_randomizer_repetition_count</code><span class="parameters">(start_id: <a target="_blank" href="https://docs.godotengine.org/en/stable/classes/class_string.html">String</a>, node_name: <a target="_blank" href="https://docs.godotengine.org/en/stable/classes/class_string.html">String</a>)</span><span class="return-type"> -> <a target="_blank" href="https://docs.godotengine.org/en/stable/classes/class_int.html">int</a></span>
+</h3>
+<p>Returns the repetition counts tracked by randomizer nodes.</p>
+<hr/>
+
+<h3 id="set-randomizer-last-index-method">
+  <span class="reference-type">func </span><code>set_randomizer_last_index</code><span class="parameters">(start_id: <a target="_blank" href="https://docs.godotengine.org/en/stable/classes/class_string.html">String</a>, node_name: <a target="_blank" href="https://docs.godotengine.org/en/stable/classes/class_string.html">String</a>, index: <a target="_blank" href="https://docs.godotengine.org/en/stable/classes/class_int.html">int</a>)</span><span class="return-type"> -> void</span>
+</h3>
+<p>Updates the last selected indices tracked by randomizer nodes.</p>
+<hr/>
+
+<h3 id="set-randomizer-repetition-count-method">
+  <span class="reference-type">func </span><code>set_randomizer_repetition_count</code><span class="parameters">(start_id: <a target="_blank" href="https://docs.godotengine.org/en/stable/classes/class_string.html">String</a>, node_name: <a target="_blank" href="https://docs.godotengine.org/en/stable/classes/class_string.html">String</a>, count: <a target="_blank" href="https://docs.godotengine.org/en/stable/classes/class_int.html">int</a>)</span><span class="return-type"> -> void</span>
+</h3>
+<p>Updates the repetition counts tracked by randomizer nodes.</p>
 <hr/>
