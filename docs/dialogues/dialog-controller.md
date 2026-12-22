@@ -19,7 +19,12 @@ If you want the built-in dialog box, portraits, and input handling, use a [Dialo
 
 ---
 
-Both nodes run the same dialogue trees through the same internal [SproutyDialogsRunner](../class-reference/runtime/sprouty-dialogs-runner.md), but they differ in who owns the presentation and input:
+![Dialog Controller Composition](img/dialog_controller_comp.png)
+![Dialog Player Composition](img/dialog_player_comp.png)
+
+Both nodes execute the dialogue trees through an **internal [SproutyDialogsRunner](../class-reference/runtime/sprouty-dialogs-runner.md) node, which runs the dialog tree using an [EventInterpreter](../class-reference/runtime/event-interpreter.md) node that processes each node**.
+
+However, they differ in terms of who handles the presentation and input:
 
 |                                 | [DialogPlayer](../class-reference/nodes/dialog-player.md) | [DialogController](../class-reference/nodes/dialog-controller.md) |
 | ------------------------------- | --------------------------------------------------------- | ----------------------------------------------------------------- |
@@ -32,7 +37,7 @@ Both nodes run the same dialogue trees through the same internal [SproutyDialogs
 | Works headless                  | No (needs UI nodes)                                       | Yes                                                               |
 | Best for                        | Standard in-game dialogues                                | Custom UIs, tests, servers                                        |
 
-In short: **DialogPlayer is the "batteries included" option, DialogController is the "bring your own UI" option.**
+In short: **DialogPlayer is the "batteries included" option**, and **DialogController is the "you need your own batteries" option.**
 
 ## Quick start
 
@@ -222,7 +227,7 @@ If the dialogue node has multiple text segments, the `_unhandled_input()` handle
 
 Also remember to call [hide_options](../class-reference/nodes/dialog-box#hide-options-method)() after selecting an option when you build your own option buttons, or stale options can remain visible.
 
-## Portraits
+## Characters and portraits
 
 ---
 

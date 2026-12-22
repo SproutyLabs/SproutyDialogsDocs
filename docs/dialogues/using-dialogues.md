@@ -12,7 +12,7 @@ Once you have created a dialogue, you can use it in different ways, as we have a
 
 To use the dialogues from Sprouty Dialogs in your game, as we have already seen in the [create a dialogue](../getting-started/create-a-dialogue#using-dialogues-in-your-game) section, we have the following options.
 
-### Using dialog players (Recommended)
+### Using a DialogPlayer (Recommended)
 
 The recommended way to run your dialogues is using dialog players. To use a [DialogPlayer](../class-reference/nodes/dialog-player.md) node, first you need to **add it to the scene** where you want to run the dialogue.
 
@@ -82,7 +82,7 @@ And in this way you can also see the dialogue when you run the scene.
 
 ![Play from Autoload](@site/static/img/screenshots/getting-started/create-a-dialogue/play_from_autoload.png)
 
-### Using a dialog controller (Custom UI or headless)
+### Using a DialogController (Custom UI or headless)
 
 If you want to **display dialogues with your own UI**, or run dialogues **without any UI** (for example, in headless builds, servers, or automated tests), use a [DialogController](../class-reference/nodes/dialog-controller.md) node instead.
 
